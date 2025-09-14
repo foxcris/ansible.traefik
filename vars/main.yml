@@ -38,6 +38,16 @@ traefik_int_conf_certificatesResolvers_le:
             tlsChallenge: {}
             storage: /letsencrypt/acme.json
 
+traefik_int_conf_certificatesResolvers_le_dns:
+    letsencryptdns:
+        acme:
+            email: "{{ traefik_qs_https_le_mail }}"
+            dnschallenge: 
+                provider: "{{ traefik_qs_https_le_dns_provider }}"
+                propagation:
+                    delayBeforeChecks: 10
+            storage: /letsencrypt/acme.json
+
 # Based on Mozilla SSL Config Generator 
 # https://ssl-config.mozilla.org/#server=traefik
 traefik_int_conf_tls_options:    

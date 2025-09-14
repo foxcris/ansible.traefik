@@ -46,6 +46,14 @@
       }}"
   when: traefik_qs_https and traefik_qs_https_le
 
+- name: "config : generate dns certresolver"
+  set_fact:
+      traefik_conf_certificatesResolvers: "{{
+        traefik_conf_certificatesResolvers | default({})
+        | combine(traefik_int_conf_certificatesResolvers_le_dns)
+      }}"
+  when: traefik_qs_https and traefik_qs_https_le_dns
+
 - name: "config : generate neutral certresolver"
   set_fact:
       traefik_conf_certificatesResolvers: "{{
