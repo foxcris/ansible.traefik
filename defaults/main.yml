@@ -11,6 +11,8 @@ traefik_qs_send_anonymous_usage: "{{
   | default(false)
 }}"
 traefik_qs_https: "{{ traefik_https | default(false) }}"
+traefik_qs_https_readTimeout: "{{ '60s' }}"
+traefik_qs_http_readTimeout: "{{ '60s' }}"
 traefik_qs_https_redirect: "{{ traefik_https_redirect | default(false) }}"
 traefik_qs_https_le: false
 traefik_qs_https_le_dns: false

@@ -5,10 +5,16 @@ traefik_int_conf_global:
 traefik_int_conf_entryPoints:
     http:
         address: :80
+        transport:
+            respondingTimeouts:
+                readTimeout: "{{ traefik_qs_http_readTimeout }}"
 
 traefik_int_conf_entryPoints_https:
     https:
         address: :443
+        transport:
+            respondingTimeouts:
+                readTimeout: "{{ traefik_qs_https_readTimeout }}"
 
 traefik_int_conf_entryPoints_https_redirect:
     http:
