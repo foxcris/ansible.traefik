@@ -79,9 +79,26 @@
   template:
     src: https_custom_ssl.j2
     dest: '{{ traefik_dir }}/dynamic_conf/https_custom_ssl.yml'
-  when: 
+  when:
     - traefik_use_dynamic_file_config | bool
     - traefik_qs_https_custom_ssl | bool
+
+- name: 'setup: generic dynamic configs'
+  become: true
+  copy:
+    dest: '{{ traefik_dynamic_file_config_dir }}/{{ item.key }}'
+    owner: root
+    group: docker
+    mode: 0550
+    content: "{{ item.value if item.value is string else item.value | to_nice_yaml }}"
+  loop: "{{ traefik_dynamic_configs | dict2items }}"
+  loop_control:
+    label: '{{ item.key }}'
+  notify:
+    - restart traefik container
+  when:
+    - traefik_use_dynamic_file_config | bool
+    - traefik_dynamic_configs | length > 0
 
 - name: 'setup : create traefik network'
   become: true
